@@ -85,6 +85,11 @@ y sube el juego a Vercel como siempre. Si se te olvida, el juego avisa *"El jueg
 - **Rendirse o salir** cuenta como derrota en la nube.
 - Los duelos que se dejan a medias quedan como `active` y no dan nada.
 
+## Que Supabase no se pause
+
+El plan gratis pausa los proyectos con poca actividad en 7 días. `api/latido.js` hace unas consultas a la base y Vercel la llama sola dos veces al día (`crons` en `vercel.json`). Para revisarla, abre `/api/latido` en la página del juego: debe decir `"ok": true`.
+Si el proyecto ya está pausado, primero reactívalo en el panel de Supabase: el latido no lo despierta.
+
 ## Qué hay en cada archivo
 
 | Archivo | Para qué |

@@ -1,5 +1,15 @@
 {
   "cleanUrls": true,
+  "crons": [
+    {
+      "path": "/api/latido",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/latido",
+      "schedule": "0 22 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/descargar",
