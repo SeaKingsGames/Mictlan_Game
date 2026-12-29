@@ -8,7 +8,7 @@
 // - Supabase y todo lo de otros dominios: nunca se guarda (cuentas, duelos y premios siempre en vivo).
 // OJO: Vercel redirige /index.html → / ; por eso la página se guarda SIEMPRE como "/" y sin redirección,
 // porque Android no abre una app si el service worker le entrega una respuesta redirigida.
-const CACHE = 'quinto-sol-v5';
+const CACHE = 'quinto-sol-v6';
 const RES = 'quinto-sol-recursos';
 const RESOURCE = /^\/(cards|duelists|menu|sounds)\//;
 const HOME = '/';
@@ -96,6 +96,15 @@ self.addEventListener('fetch', event => {
       }
       try { return await update; } catch { return Response.error(); }
     })());
+    return;
+  }
+
+  // Idiomas: primero internet (la traducción más nueva); sin internet, la guardada
+  if (/^\/idiomas(-dic)?\.js$/.test(url.pathname)) {
+    event.respondWith(fetch(req).then(async res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || Response.error())));
     return;
   }
 

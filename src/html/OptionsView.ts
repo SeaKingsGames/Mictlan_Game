@@ -3,6 +3,7 @@ import { duelists } from '../game/duelists.ts';
 import { resetProfile, saveProfile, type Profile } from '../game/profile.ts';
 import { versionLabel } from '../version.ts';
 import { h } from './dom.ts';
+import { languagePicker } from './idioma.ts';
 import { canPromptInstall, installHelpText, isInstalled, promptInstall } from './install.ts';
 import { clearResources, downloadResources, mb, resourceStatus, type ResourceStatus } from './resources.ts';
 import {
@@ -96,6 +97,7 @@ export function openOptions(profile: Profile, go: (hash: string) => void, action
     updateBtn.disabled = false;
   });
   const game = section('Juego',
+    row('Idioma', languagePicker()),
     row('Cómo jugar', h('button', { class: 'opt-btn', type: 'button', onclick: () => { resetTutorial(); sfx('click'); close(); go('#/campana'); } }, 'Ver tutorial'),
       'El tutorial sale en tu siguiente duelo de campaña.'),
     isInstalled() ? '' : installRow(),

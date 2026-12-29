@@ -56,3 +56,11 @@ Si algo está mal (ID repetido, etiqueta inexistente, más de 3 copias en un maz
 - Colección inicial en `src/data/starter.json`.
 - Tu progreso (colección, mazo, rivales vencidos) se guarda en el navegador. Se reinicia desde Menú → Herramientas.
 - El nombre del juego está en `src/game/config.ts`.
+
+## Idiomas (español, inglés, francés y portugués)
+
+El juego se escribe en español y `idiomas.js` cambia los textos en pantalla según el idioma del navegador o el que la persona elija en el selector (se recuerda en todo seakingsstudios.com). Google siempre lee la versión en español.
+
+- **Para traducir un texto nuevo o cambiado**, agrega una línea en `idiomas-dic.js`: `español | inglés | francés | portugués`. El español debe ir igual que en el código; `{0}`, `{1}` son las partes que cambian. Lo que no esté ahí sale en español.
+- Para probar un idioma: agrega `?lang=en`, `?lang=fr` o `?lang=pt` a la dirección.
+- Los dos archivos están en `public/`. Las cartas nuevas necesitan su nombre y la parte de historia de su descripción; las reglas ("robas 1 carta", "gana +300 ATK"…) ya se traducen solas si se escriben igual que en las demás.

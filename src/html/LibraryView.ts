@@ -8,6 +8,7 @@ import { levelOf, owned, type Profile } from '../game/profile.ts';
 import { createCardElement } from './cardElement.ts';
 import { SETS, setName } from '../data/sets/index.ts';
 import { h } from './dom.ts';
+import { t } from './idioma.ts';
 import { dropTable } from './FreeDuelView.ts';
 import { appScreen, markThumb, pct, rarityChip, tabs, thumb, TYPE_TABS, type TypeTab } from './shell.ts';
 
@@ -56,8 +57,8 @@ export function renderLibrary(root: HTMLElement, profile: Profile, go: (hash: st
       .filter(c => !f.attr || c.attribute === f.attr)
       .filter(c => !f.set || (c.set ?? 'base') === f.set)
       .filter(c => !f.have || (f.have === 'yes') === owned(profile, c.id) > 0)
-      .filter(c => !q || c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q) || describeEffects(c.effects).toLowerCase().includes(q))
-      .sort((a, b) => f.sort === 'name' ? a.name.localeCompare(b.name) : f.sort === 'id' ? a.id - b.id
+      .filter(c => !q || t(c.name).toLowerCase().includes(q) || t(c.description).toLowerCase().includes(q) || t(describeEffects(c.effects)).toLowerCase().includes(q))
+      .sort((a, b) => f.sort === 'name' ? t(a.name).localeCompare(t(b.name)) : f.sort === 'id' ? a.id - b.id
         : f.sort === 'def' ? b.def - a.def || a.id - b.id : b.atk - a.atk || a.id - b.id);
   }
 

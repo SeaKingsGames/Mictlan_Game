@@ -7,6 +7,7 @@ import { ASCEND_COPIES, EFFECT_BOOST_LEVEL, MAX_LEVEL, levelUpCost } from '../co
 import { CURRENCY } from '../game/config.ts';
 import { createCardElement } from './cardElement.ts';
 import { h } from './dom.ts';
+import { t } from './idioma.ts';
 import { sfx } from './sound.ts';
 import { appScreen, markThumb, rarityChip, tabs, thumb, TYPE_TABS } from './shell.ts';
 
@@ -89,8 +90,8 @@ export function renderDeckBuilder(
       .filter(c => owned(profile, c.id) > 0)
       .filter(c => !filters.type || c.type === filters.type)
       .filter(c => !filters.attr || c.attribute === filters.attr)
-      .filter(c => !q || c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q) || describeEffects(c.effects).toLowerCase().includes(q))
-      .sort((a, b) => filters.sort === 'name' ? a.name.localeCompare(b.name)
+      .filter(c => !q || t(c.name).toLowerCase().includes(q) || t(c.description).toLowerCase().includes(q) || t(describeEffects(c.effects)).toLowerCase().includes(q))
+      .sort((a, b) => filters.sort === 'name' ? t(a.name).localeCompare(t(b.name))
         : filters.sort === 'def' ? b.def - a.def || a.id - b.id
         : filters.sort === 'rarity' ? RANK[rarityOf(b)] - RANK[rarityOf(a)] || b.atk - a.atk
         : (a.type === 'monster' ? 0 : 1) - (b.type === 'monster' ? 0 : 1) || b.atk - a.atk || a.id - b.id);

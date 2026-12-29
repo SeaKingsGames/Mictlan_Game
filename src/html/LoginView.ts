@@ -1,6 +1,7 @@
 import { GAME_SUBTITLE, GAME_TITLE } from '../game/config.ts';
 import { setUsername, signIn, signInGuest, signUp, upgradeGuest, usernameError } from '../net/cloud.ts';
 import { h } from './dom.ts';
+import { languagePicker } from './idioma.ts';
 
 type Mode = 'login' | 'register' | 'upgrade';
 
@@ -76,6 +77,7 @@ export function renderLogin(root: HTMLElement, onDone: () => void, mode: Mode = 
     form,
     switcher,
     guest,
+    languagePicker(),
   ));
   (mode === 'register' ? username : email).focus();
 }
