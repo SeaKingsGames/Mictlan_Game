@@ -166,7 +166,7 @@ window.SKI = (function () {
     }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATRIBUTOS });
     // Textos que no están en la página: dibujos en canvas, avisos y mensajes para compartir
     var C = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
-    if (C) ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = C[f]; C[f] = function () { arguments[0] = t(arguments[0]); return o.apply(this, arguments); }; });
+    if (C && !(yo && yo.hasAttribute('data-sin-canvas'))) ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = C[f]; C[f] = function () { arguments[0] = t(arguments[0]); return o.apply(this, arguments); }; });
     ['alert', 'confirm', 'prompt'].forEach(function (f) { var o = window[f]; window[f] = function () { if (arguments.length) arguments[0] = t(arguments[0]); return o.apply(window, arguments); }; });
     if (window.Clipboard) { var w = Clipboard.prototype.writeText; Clipboard.prototype.writeText = function (x) { return w.call(this, String(x).length < 1500 ? t(String(x)) : x); }; }
     if (navigator.share) { var sh = navigator.share.bind(navigator); try { navigator.share = function (d) { d = Object.assign({}, d); if (d.text) d.text = t(d.text); if (d.title) d.title = t(d.title); return sh(d); }; } catch (e) {} }
